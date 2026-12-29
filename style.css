@@ -91,3 +91,6 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .s.cinq .t{padding-top:clamp(16px,2.6vh,30px)}.s.cinq .p:not(.d){margin-top:.35em}
 @media(max-aspect-ratio:1/1){.s.jeu:not(.petit):not(.court) .h2{font-size:min(8.9vw,3.4rem);white-space:nowrap}.s.jeu:not(.petit) .p:not(.d){margin-top:.45em}}
 @media(min-aspect-ratio:1/1){.s.jeu:not(.petit):not(.court) .t{padding-top:clamp(10px,2.6vh,30px)}.s.jeu:not(.petit):not(.court) .p:not(.d){font-size:clamp(1.15rem,1.9vw,2rem);margin-top:.35em}}
+.s.vase{height:auto;min-height:max(640px,100svh)}.vase .t{position:relative;padding-bottom:calc(max(264px,23.2vw) + max(28px,2.5vw) + 22px)}
+@media(min-aspect-ratio:1/1){.s.vase .h2{font-size:clamp(4.6rem,min(10vw,14vh),8rem)}.vase .t{padding-top:clamp(50px,8vh,84px)}.vase .but{max-width:46em;margin-top:2vh}.s.est .t{padding-top:clamp(16px,3.6vh,40px)}.s.est .p:not(.d){white-space:normal;max-width:32em;margin-left:auto;margin-right:auto}}
+@media(max-aspect-ratio:1/1) and (max-height:720px){.s:not(.haut):not(.vase):not(.petit) .t{padding-top:12px}.s.apo .h2,.s.est .h2,.s.sau .h2{font-size:3.1rem}.s.apo .sur{font-size:1.7rem}.s .p:not(.d),.s.apo .p:not(.d),.s.jeu .p:not(.d){font-size:1.08rem;line-height:1.22;margin-top:.35em}.s .p.d,.s.apo .p.d,.s.est .p.d{font-size:.95rem;margin-top:.35em}}
