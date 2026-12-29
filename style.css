@@ -76,3 +76,4 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 @media(max-aspect-ratio:1/1){.s.court.apo,.s.court.est{height:86vh;height:86svh}}
 .vase .but p{margin:0 0 .5em}
 @media(max-aspect-ratio:1/1){.s.apo .p:not(.d){font-size:min(1.6rem,5.5vw);max-width:none}}
+.fiche dd ul{list-style:disc;margin:0;padding-left:1.15em}.fiche dd li{padding:0 0 .25em}.fiche dd li:before{content:none}.fiche dd .v{color:#ffffffa6}
