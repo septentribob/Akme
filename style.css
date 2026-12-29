@@ -81,4 +81,4 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .s .t .p.d{font-family:Sentier,sans-serif;font-style:normal;font-weight:900;text-transform:none}
 @media(max-aspect-ratio:1/1){#jeux-video .t,.s.jeu:not(.court):not(.petit) .t{padding-top:clamp(18px,3.6vh,34px)}}
 @media(min-aspect-ratio:1/1){.s.bos .t,.s.bos.court .t{padding-top:2.6vh}.s.bos .p{margin-top:.3em}.s.bos .p.d{margin-top:.35em}}
-.invite{margin:44px 0 0;font-weight:900;font-size:1.3rem;line-height:1.4;text-wrap:balance}
+.intro{margin:0;max-width:62ch}.fiche.haut{padding-bottom:12px}.invite{margin:22px 0 44px;font-weight:900;font-size:1.3rem;line-height:1.4;text-wrap:balance}
