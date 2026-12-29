@@ -25,6 +25,7 @@ a.s:focus-visible{outline:6px solid #ffd34d;outline-offset:-6px}
 @media(min-aspect-ratio:13/20) and (max-aspect-ratio:11/10){.s.haut{height:auto;aspect-ratio:.635}}
 .s.apo .t{font-family:Gothique,serif;color:#ffe9c4}
 .s.apo .h2{font-size:clamp(4.4rem,18vw,13rem);text-shadow:0 .03em 0 #6d0d0d,0 0 .35em #ff5a1f}
+.s.apo .sur{display:block;font-size:clamp(2rem,4.6vw,5rem);line-height:1;text-shadow:0 .03em 0 #6d0d0d,0 0 .35em #ff5a1f}
 .s.apo .p{text-shadow:0 2px 0 #4a0808}.s.apo .p:not(.d){font-size:clamp(1.6rem,3.6vw,2.8rem)}
 .s.est .t{font-family:Estaminet,serif;color:#ffe9b8}.s.est .h2{font-size:clamp(3.3rem,min(10vw,15vh),9rem);text-shadow:0 .035em 0 #2a0e04}
 .s.sau .t{font-family:Pochoir,sans-serif;color:#ffe7a8}.s.sau .h2{font-size:clamp(3.3rem,min(9vw,15vh),8.4rem);letter-spacing:.02em}
@@ -82,3 +83,4 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 @media(max-aspect-ratio:1/1){#jeux-video .t,.s.jeu:not(.court):not(.petit) .t{padding-top:clamp(18px,3.6vh,34px)}}
 @media(min-aspect-ratio:1/1){.s.bos .t,.s.bos.court .t{padding-top:2.6vh}.s.bos .p{margin-top:.3em}.s.bos .p.d{margin-top:.35em}}
 .mot{margin:0;max-width:62ch}.fiche.haut{padding-bottom:12px}.invite{margin:22px 0 44px;font-weight:900;font-size:1.3rem;line-height:1.4;text-wrap:balance}
+@media(max-aspect-ratio:1/1){.s.apo .t{padding-top:clamp(18px,3.4vh,34px)}}
