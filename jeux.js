@@ -110,7 +110,7 @@ if(t>14&&t<16.6){const a=t-14,X=800,Y=700;if(a<.16){const u=a/.16;g.fillStyle='#
 return t>18.7};
 const R2=s=>()=>(s=s*16807%2147483647)/2147483647;
 J.pas=dt=>{J.eclats(dt);for(const o of BT)if(o.t&&J.t-o.t<1.6){const a=J.t-o.t;g.globalAlpha=.7*(1-a/1.6);g.fillStyle='#d98a1e';g.fillRect(o.x-9,o.y+2,4,a*46);g.fillRect(o.x+3,o.y+2,5,a*30);g.globalAlpha=1}
-if(bar&&J.t>bar.t){bg.style.display='';const v=E.querySelector('.ve'),a=J.t-bar.t;if(a<.35)v.style.opacity=1-a/.35;else{if(!bar.p){bar.p=1;E.fige=1;E.pose(5)}v.style.opacity=bo((a-.35)/.35,0,1)}if(joueBar(J.t-bar.t)){bg.style.display='none';E.aller=5;E.fige=0;v.style.opacity='';bar=null;cas=[];der=J.t-99}}
+if(bar&&J.t>bar.t){bg.style.display='';const vo=o=>E.querySelectorAll('.ve,.bo,.go').forEach(e=>e.style.opacity=o),a=J.t-bar.t;if(a<.35)vo(1-a/.35);else{if(!bar.p){bar.p=1;E.fige=1;E.pose(5)}vo(bo((a-.35)/.35,0,1))}if(joueBar(J.t-bar.t)){bg.style.display='none';E.aller=5;E.fige=0;vo('');bar=null;cas=[];der=J.t-99}}
 // les bouteilles reviennent, une étagère après l'autre
 const cassees=BT.filter(o=>o.t);if(!bar&&cassees.length&&J.t-der>11){const u=J.t;for(const o of cassees)if(A()<dt*5){o.t=0;o.e.forEach(e=>e.style.visibility='')}}
 return!cassees.length&&!bar&&!J.P.length}};
