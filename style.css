@@ -75,3 +75,4 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .vase .but{max-width:33em;margin:clamp(18px,3.4vh,34px) auto 0;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.4;text-wrap:balance}
 @media(max-aspect-ratio:1/1){.s.court.apo,.s.court.est{height:86vh;height:86svh}}
 .vase .but p{margin:0 0 .5em}
+@media(max-aspect-ratio:1/1){.s.apo .p:not(.d){font-size:min(1.6rem,5.5vw);max-width:none}}
