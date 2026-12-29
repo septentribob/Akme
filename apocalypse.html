@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Apocalypse, Akmè 2027</title>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body class="page apo">
 <header class="s apo court"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" data-d="apocalypse" role="img" aria-label="Une machine de guerre colossale au-dessus d’une ville en ruine et de deux armées"></svg><canvas data-d="braises"></canvas><div class="t"><h1 class="h2">Apocalypse</h1><p class="p">«&nbsp;Il y eut la guerre dans les cieux, et le ciel s’embrasa des feux de la bataille.&nbsp;»</p><p class="p d">Organisé par Karl, aidé de&nbsp;: à définir</p></div></header>
@@ -18,17 +18,7 @@
 <div><dt>Matériel</dt><dd><ul><li>les armées de chacun</li><li>les décors</li><li>de quoi monter une table géante</li><li>des provisions</li><li>de quoi filmer et prendre des photos</li></ul></dd></div>
 <div><dt>Budget</dt><dd class=v>à définir</dd></div>
 </dl>
-<h2 id="sondage">Quand es-tu libre ?</h2>
-<p class="essai">Essai : ces dates sont des exemples.</p>
-<form class="vote" novalidate>
-<fieldset><legend>27 au 29 mars 2027</legend><label><input type="radio" name="d0" value="oui" data-j="27 au 29 mars 2027"><span>oui</span></label><label><input type="radio" name="d0" value="peut-être" data-j="27 au 29 mars 2027"><span>peut-être</span></label><label><input type="radio" name="d0" value="non" data-j="27 au 29 mars 2027"><span>non</span></label></fieldset>
-<fieldset><legend>15 au 17 mai 2027</legend><label><input type="radio" name="d1" value="oui" data-j="15 au 17 mai 2027"><span>oui</span></label><label><input type="radio" name="d1" value="peut-être" data-j="15 au 17 mai 2027"><span>peut-être</span></label><label><input type="radio" name="d1" value="non" data-j="15 au 17 mai 2027"><span>non</span></label></fieldset>
-<fieldset><legend>30 octobre au 1<sup>er</sup> novembre 2027</legend><label><input type="radio" name="d2" value="oui" data-j="30 octobre au 1er novembre 2027"><span>oui</span></label><label><input type="radio" name="d2" value="peut-être" data-j="30 octobre au 1er novembre 2027"><span>peut-être</span></label><label><input type="radio" name="d2" value="non" data-j="30 octobre au 1er novembre 2027"><span>non</span></label></fieldset>
-<fieldset><legend>11 au 14 novembre 2027</legend><label><input type="radio" name="d3" value="oui" data-j="11 au 14 novembre 2027"><span>oui</span></label><label><input type="radio" name="d3" value="peut-être" data-j="11 au 14 novembre 2027"><span>peut-être</span></label><label><input type="radio" name="d3" value="non" data-j="11 au 14 novembre 2027"><span>non</span></label></fieldset>
-<label class="nom">Ton prénom<input type="text" name="nom" maxlength="30" autocomplete="off"></label>
-<button type="submit">Envoyer ma réponse</button>
-<p class="etat" role="status"></p>
-</form>
+<p class="invite">Pour choisir la date et préparer la bataille, rendez-vous dans la discussion Apocalypse sur Signal.</p>
 <h2>Reste à faire</h2>
 <ul>
 <li>Choisir la date</li>
@@ -39,16 +29,6 @@
 </ul>
 <a class="retour" href="index.html#apocalypse">Tous les rendez-vous</a>
 </main>
-<script>
-/* sondage : la réponse part par le partage du téléphone, rien n'est enregistré ni affiché ici */
-(function(){var f=document.querySelector('.vote'),e=f.querySelector('.etat');f.addEventListener('submit',async function(v){v.preventDefault();
-var n=f.nom.value.trim(),l=[...f.querySelectorAll('input:checked')].map(function(r){return r.dataset.j+' : '+r.value});
-if(l.length<f.querySelectorAll('fieldset').length){e.textContent='Réponds pour chaque date.';return}
-if(!n){e.textContent='Il manque ton prénom.';f.nom.focus();return}
-var t='Apocalypse, réponse de '+n+'\n'+l.join('\n');
-if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});e.textContent='Ta réponse est prête : il reste à l’envoyer à l’organisateur.'}catch(x){e.textContent='Rien n’est parti. Tu peux recommencer.'}return}
-try{await navigator.clipboard.writeText(t);e.textContent='Réponse copiée. Colle-la dans un message à l’organisateur.'}catch(x){e.innerText='Copie ce texte dans un message à l’organisateur :\n'+t}})})();
-</script>
 <script src="dessins.js?v=7"></script>
 </body>
 </html>
