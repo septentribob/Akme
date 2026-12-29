@@ -9,16 +9,17 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="stylesheet" href="style.css?v=5">
-<style>.s.haut{min-height:340px;background:#f0b868}.haut img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}@media(min-aspect-ratio:13/20) and (max-aspect-ratio:11/10){.s.haut{height:auto;aspect-ratio:.635}}</style>
+<style>.s.haut{min-height:340px;background:#f0b868}.haut img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.s.haut #fenetre{inset:auto;width:0;height:0}@media(min-aspect-ratio:13/20) and (max-aspect-ratio:11/10){.s.haut{height:auto;aspect-ratio:.635}}</style>
 </head>
 <body>
-<header class="s haut"><img id="accueil" alt="Akmè 2027 : un athlète au flambeau et un sage au rouleau devant un temple grec, un escalier qui monte vers un sommet"><noscript><img src="accueil/462.webp" alt="Akmè 2027"></noscript></header>
+<header class="s haut"><canvas id="fenetre" aria-hidden="true"></canvas><img id="accueil" alt="Akmè 2027 : un athlète au flambeau et un sage au rouleau devant un temple grec, un escalier qui monte vers un sommet"><noscript><img src="accueil/462.webp" alt="Akmè 2027"></noscript></header>
 <script>
 /* image d'accueil : une version par proportion d'écran, on prend la plus proche */
 (function(){var R=[410,440,462,488,513,540,570,600,635,1200,1330,1450,1600,1700,1780,1900,2050,2250,2400,2550],i=document.getElementById('accueil'),l=0;
-function f(){var b=i.parentNode,w=b.clientWidth;if(w===l)return;l=w;var r=1000*w/b.clientHeight,m=R[0];R.forEach(function(x){if(Math.abs(Math.log(x/r))<Math.abs(Math.log(m/r)))m=x});i.src='accueil/'+m+'.webp'}
+function f(){var b=i.parentNode,w=b.clientWidth;if(w===l)return;l=w;var r=1000*w/b.clientHeight,m=R[0];R.forEach(function(x){if(Math.abs(Math.log(x/r))<Math.abs(Math.log(m/r)))m=x});i.src='accueil/f'+m+'.webp'}
 f();addEventListener('resize',f)})();
 </script>
+<script src="accueil.js?v=1"></script>
 <main>
 <section class="s vase" id="projet"><canvas data-d="frise" role="img" aria-label="Une frise de vase grec : un guerrier, un buveur, un char, un peintre, un randonneur, un joueur et un conteur avancent en cortège"></canvas><div class="t"><h2 class="h2" lang="grc">ἀκμή</h2><div class="but"><p>En 2027, j’aimerais réunir quelques amis autour de ce que nous aimons&nbsp;: jouer, peindre, marcher, partager une table.</p><p>Rien d’obligatoire, chacun vient quand il peut.</p><p>L’idée est simplement de passer de bons moments et, si possible, de devenir un peu meilleurs ensemble.</p></div></div></section>
 <a class="s apo " id="apocalypse" href="apocalypse.html"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" data-d="apocalypse" role="img" aria-label="Une machine de guerre colossale au-dessus d’une ville en ruine et de deux armées"></svg><canvas data-d="braises"></canvas><span class="t"><span class="h2" role="heading" aria-level="2">Apocalypse</span><span class="p">(Il y eut la guerre dans les cieux, et le ciel s’embrasa des feux de la bataille.)</span></span></a>
