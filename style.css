@@ -81,3 +81,12 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .s .t .p.d{font-family:Sentier,sans-serif;font-style:normal;font-weight:900;text-transform:none}
 @media(max-aspect-ratio:1/1){#jeux-video .t,.s.jeu:not(.court):not(.petit) .t{padding-top:clamp(18px,3.6vh,34px)}}
 @media(min-aspect-ratio:1/1){.s.bos .t,.s.bos.court .t{padding-top:2.6vh}.s.bos .p{margin-top:.3em}.s.bos .p.d{margin-top:.35em}}
+.essai{color:#ffffffa6;margin:0 0 14px}
+.vote fieldset{border:0;border-bottom:1px solid #ffffff2b;margin:0;padding:4px 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vote legend{font-weight:900;padding:16px 0 0}.vote sup{font-size:.65em}
+.vote fieldset label{position:relative;cursor:pointer}.vote input[type=radio]{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.vote fieldset span{display:block;text-align:center;padding:12px 4px;border:2px solid #ffffff59;border-radius:10px;font-weight:900}
+.vote input:checked+span{background:#ffd98a;border-color:#ffd98a;color:#2a0a0f}.vote input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.vote .nom{display:block;font-weight:900;margin-top:22px}.vote .nom input{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:13px 14px;font:inherit;font-weight:400;color:#fff;background:#ffffff14;border:2px solid #ffffff59;border-radius:10px}
+.vote button{margin-top:22px;padding:15px 28px;font:900 1.05rem Sentier,sans-serif;border:0;border-radius:99px;background:#ff7a2e;color:#2a0a0f;cursor:pointer}
+.vote .etat{min-height:1.5em;margin:16px 0 0;font-weight:900}
