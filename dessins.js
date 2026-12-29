@@ -343,7 +343,7 @@ f(m-7,154,14,6,'#2c2450');f(m-17,159,34,2,'#3d3368');f(0,161,W,19,'#8a4a2c');f(0
 D.jeu0=poste(0);D.jeu1=poste(1);D.jeu2=poste(2);
 // une seule partie, quatre amis en appel : le carré de celui qui parle s'allume
 D.salon=c=>pix(c,240,104,(f,W,H,k)=>{const m=Math.round(W/2),r=R(77),g=c.getContext('2d'),large=W>215,n=Math.floor(k/20)%3;f(0,0,W,H,'#17103a');for(let i=0;i<70;i++)f(r()*W,r()*200,1,1,(i+(k>>2))%9?'#8f86c9':'#fff');f(0,226,W,14,'#0d0823');
-const w=large?Math.min(W-40,190):W-8,h=78,x=Math.round(m-w/2),y=large?74:52;
+const w=large?Math.min(W-40,190):W-8,h=large?78:70,x=Math.round(m-w/2),y=large?74:60;
 const M=large?[0,1,2,3].map(i=>[Math.round(m+(i-1.5)*Math.min(62,(W-6)/4)-24),180]):[[Math.round(m-w/4)-24,140],[Math.round(m+w/4)-24,140],[Math.round(m-w/4)-24,198],[Math.round(m+w/4)-24,198]];
 M.forEach(([a,b],i)=>{const cx=a+24,by=y+h+3;if(large||i<2)for(let q=by;q<b;q+=2)f(cx,q,2,1,(q-k*2+999)%8<4?AMIS[i][1]:'#3a2f6b');else for(let q=by;q<b;q+=2)f(i==2?m-2:m+1,q,1,1,(q-k*2+999)%8<4?AMIS[i][1]:'#3a2f6b')});
 g.globalAlpha=.16+.03*(k%2);f(x-4,y-5,w+8,h+10,'#22c3e6');g.globalAlpha=1;f(x-2,y-2,w+4,h+4,'#05030f');jeu(n,f,x,y,w,h,k);
