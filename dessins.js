@@ -290,8 +290,24 @@ M.forEach(([a,b],i)=>tete((x,y,w,h,q)=>f(a+4+x*2,b+2+y*2,w*2,h*2,q),1,1,AMIS[i],
 D.braises=c=>{const g=c.getContext('2d'),E=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()]);anime(c,t=>{if(c.width!=c.clientWidth||c.height!=c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}g.clearRect(0,0,c.width,c.height);for(const e of E){e[1]-=.0025+e[2]*.006;e[0]+=Math.sin(t/900+e[2]*9)*.0013;if(e[1]<0){e[1]=1;e[0]=Math.random()}g.globalAlpha=Math.min(1,e[1]*1.6);g.fillStyle=e[2]>.5?'#ffd27a':'#ff7a2e';const s=1.5+e[2]*3;g.fillRect(e[0]*c.width,e[1]*c.height,s,s)}})};
 // --- ciel de fin de page, et ciel lointain
 D.ciel=E=>{const r=R(88);E.innerHTML=Array.from({length:170},()=>`<circle cx="${(r()*1600).toFixed()}" cy="${(r()*400).toFixed()}" r="${(.7+r()*1.6).toFixed(1)}" fill="#fff" opacity="${(.2+r()*.6).toFixed(2)}"/>`).join('')};
+// --- le Maxime de profil, d'après ses plans (24 carreaux de long, 4 de haut, nez à droite)
+const maxime=(X,Y,s)=>{const P=l=>l.map(([x,y])=>(X-x*s).toFixed(1)+','+(Y-y*s).toFixed(1)).join(' '),f=(c,...l)=>`<polygon points="${P(l)}" fill="${c}" stroke="${c}" stroke-width=".6"/>`,t=(c,w,o,...l)=>`<polyline points="${P(l)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" opacity="${o}"/>`;
+return f('#ffe2b0',[23.6,.8],[24.35,.6],[24.35,-.6],[23.6,-.8])
++f('#5d6c80',[1.55,2],[20.05,2],[24,1],[11,.5],[9,.5],[4,1.3],[1,1.3])
++f('#76879c',[.25,1],[1.55,2],[1,1.3])
++f('#3f4c5e',[4,1.3],[9,.5],[9,-.5],[4,-1.3])
++f('#4b596c',[1,1.3],[4,1.3],[4,-1.3],[1,-1.3])
++f('#61728a',[0,0],[.25,1],[1,1.3],[1,-1.3],[.25,-1])
++f('#364252',[9,.5],[11,.5],[11,-.5],[9,-.5])
++f('#2c3746',[11,.5],[24,1],[24,-1],[11,-.5])
++f('#1a222e',[1.55,-2],[20.05,-2],[24,-1],[11,-.5],[9,-.5],[4,-1.3],[1,-1.3],[.25,-1])
++t('#93a5ba',1,.55,[.25,1],[1,1.3],[4,1.3],[9,.5],[11,.5],[24,1])
++t('#6d7f95',1,.4,[.25,-1],[1,-1.3],[4,-1.3],[9,-.5],[11,-.5],[24,-1])
++t('#93a5ba',1,.35,[1,1.3],[1,-1.3])+t('#93a5ba',1,.35,[4,1.3],[4,-1.3])
++t('#d5e2ee',1.6,.95,[0,0],[.25,1],[1.55,2],[20.05,2],[24,1])
++f('#ffd9a0',[.42,.75],[1,.98],[1,.5],[.36,.36])+f('#ffd9a0',[1.18,1],[2.7,1],[2.7,.52],[1.18,.52])};
 D.espace=E=>{const r=R(41);E.innerHTML=`<defs><radialGradient id="u1" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#2f6f8f"/><stop offset=".35" stop-color="#123a55"/><stop offset="1" stop-color="#050a14"/></radialGradient><linearGradient id="u2"><stop offset="0" stop-color="#ffc27a" stop-opacity="0"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs>`+B(0,0,1600,1000,'#050812')+Array.from({length:260},()=>`<circle cx="${(r()*1600).toFixed()}" cy="${(r()*860).toFixed()}" r="${(.6+r()*1.9).toFixed(1)}" fill="${r()<.15?'#ffd9a0':'#fff'}" opacity="${(.2+r()*.8).toFixed(2)}"/>`).join('')+
-`<circle cx="800" cy="1500" r="790" fill="#7fc9e6" opacity=".10"/><circle cx="800" cy="1500" r="762" fill="#7fc9e6" opacity=".25"/><circle cx="800" cy="1500" r="745" fill="url(#u1)"/><g class="fl"><rect x="420" y="583" width="300" height="7" fill="url(#u2)"/>`+G('716,574 740,566 860,564 930,580 990,587 930,596 860,606 740,604 716,598','#aeb9c6')+G('716,588 990,587 930,596 860,606 740,604 716,598','#5f6d7d')+G('760,565 780,540 836,540 846,564','#8593a3')+G('750,604 700,640 742,640 810,606','#4a5766')+G('750,566 712,540 748,540 800,565','#8593a3')+B(706,576,12,20,'#ffe2b0')+[0,1,2,3,4,5,6,7].map(i=>B(800+i*14,577,6,4,'#ffd9a0')).join('')+'</g>'};
+`<circle cx="800" cy="1500" r="790" fill="#7fc9e6" opacity=".10"/><circle cx="800" cy="1500" r="762" fill="#7fc9e6" opacity=".25"/><circle cx="800" cy="1500" r="745" fill="url(#u1)"/><g class="fl"><rect x="330" y="579" width="312" height="16" fill="url(#u2)" opacity=".55"/><rect x="430" y="583" width="212" height="8" fill="url(#u2)"/>`+maxime(975,587,14)+'</g>'};
 // --- la frise du vase : tous les rendez-vous de l'année en cortège
 D.frise=c=>{const g=c.getContext('2d'),N='#1d110b',O='#cf6a2e',CR='#f3dcae',TAU=Math.PI*2,V=62;const mod=(a,b)=>(a%b+b)%b;
 const F=(d,f=N)=>{g.fillStyle=f;g.fill(new Path2D(d))},T=(d,w=3,k=O)=>{g.strokeStyle=k;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.stroke(new Path2D(d))},ro=(x,y,r,f=N)=>{g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
