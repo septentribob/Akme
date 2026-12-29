@@ -68,7 +68,7 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .tir{animation:r 2.6s infinite;opacity:0}@keyframes r{0%,8%{opacity:1}14%,100%{opacity:0}}
 .oi{animation:o 38s linear infinite}@keyframes o{from{transform:translateX(-500px)}to{transform:translateX(900px)}}}
 .s.apo .p{max-width:22em;margin-left:auto;margin-right:auto;text-wrap:balance}
-.s.est .p,.s.sau .p{text-wrap:balance}
+.s.est .p,.s.sau .p,.s.mod .p{text-wrap:balance}
 @media(min-aspect-ratio:1/1){.s.apo .p{margin-left:0;max-width:15em}}
 .s.vase{background:#cf6a2e;min-height:640px}
 .vase .t{font-family:Didot,Georgia,serif;color:#1d110b;padding-top:clamp(64px,10vh,110px)}
