@@ -72,7 +72,6 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .s.vase{background:#cf6a2e;min-height:640px}
 .vase .t{font-family:Didot,Georgia,serif;color:#1d110b;padding-top:clamp(64px,10vh,110px)}
 .s.vase .h2{font-size:clamp(5.4rem,min(15vw,19vh),11rem);line-height:.9}
-.s.vase .p{font-size:1.2rem;margin-top:.7em}
-.vase ol{list-style-position:outside;text-align:left;width:fit-content;max-width:100%;margin:clamp(14px,2.4vh,26px) auto 0;padding-left:1.5em;font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.35}
+.vase .but{max-width:33em;margin:clamp(18px,3.4vh,34px) auto 0;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.4;text-wrap:balance}
 @media(max-aspect-ratio:1/1){.s.court.apo,.s.court.est{height:86vh;height:86svh}}
-.vase li{margin-bottom:.35em}
+.vase .but p{margin:0 0 .5em}
