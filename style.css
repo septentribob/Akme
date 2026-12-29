@@ -86,3 +86,5 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 @media(max-aspect-ratio:1/1){.s.apo .t{padding-top:clamp(18px,3.4vh,34px)}}
 @media(min-aspect-ratio:1/1){.s.est .p:not(.d){font-size:min(1.72vw,2.2rem);max-width:none;white-space:nowrap}}
 .s.sau .t{padding-top:clamp(18px,3.4vh,40px)}
+@media(min-aspect-ratio:1/1){.s.bos .p:not(.d){font-size:min(1.9vw,2rem);white-space:nowrap}}
+@media(max-aspect-ratio:1/1){.s.bos .t{padding-top:clamp(18px,3vh,30px)}.s.bos .p:not(.d){text-wrap:balance}}
