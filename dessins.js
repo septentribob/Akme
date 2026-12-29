@@ -63,7 +63,7 @@ g.strokeStyle='#17352b';g.lineWidth=4;g.lineCap='round';for(const[a,b,e]of[[0,0,
 const glisse=o=>{const d=mod(t*o.v,o.L),x0=-ox/s,x1=x0+W/s;for(let x=-d-o.L;x<x1;x+=o.L)if(x+o.L>x0)g.drawImage(o.b,x,o.y0,o.L+.6,o.h)};
 glisse(couches[0]);glisse(couches[1]);glisse(couches[2]);
 const deb=mod(t*V,LB),vu=[];const x0=-ox/s-60,x1=x0+W/s+120;for(const e of[-LB,0,LB])BO.forEach((b,i)=>{const x=b.x-deb+e;if(x+b.w>x0&&x<x1)vu.push([b,i,e])});vu.sort((a,b)=>a[1]%2-b[1]%2);
-for(const[b,i,e]of vu){g.save();g.translate(e-deb,0);for(const[p,f]of b.P){g.fillStyle=f;g.fill(p)}g.strokeStyle=TE[b.t][1];g.lineWidth=4;g.stroke(b.F);if(b.p){g.fillStyle='#d8302a';g.beginPath();g.roundRect(b.r[0],b.r[1],62,14,3);g.fill()}g.restore()}
+for(const[b,i,e]of vu){g.save();g.translate(e-deb,0);for(const[p,f]of b.P){g.fillStyle=f;g.fill(p)}g.strokeStyle=TE[b.t][1];g.lineWidth=4;g.stroke(b.F);g.restore()}
 for(const q of GENS)marche(...q,t);glisse(couches[3])};
 c.pose=pose;let on=0,t0=0,dep=2;addEventListener('resize',()=>pose(dep));pose(dep);if(calme)return;
 const b=t=>{if(!on)return;requestAnimationFrame(b);const e=t-t0;if(e<15)return;t0=t;if(e<400)dep+=e/1000;pose(dep)};new IntersectionObserver(([x])=>{const w=on;on=x.isIntersecting;if(on&&!w)requestAnimationFrame(b)}).observe(c)};
