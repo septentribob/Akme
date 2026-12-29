@@ -73,7 +73,8 @@ body.apo{background:#2a0a0f}body.est{background:#3a170a}body.sau{background:#1b2
 .vase .t{font-family:Didot,Georgia,serif;color:#1d110b;padding-top:clamp(64px,10vh,110px)}
 .s.vase .h2{font-size:clamp(5.4rem,min(15vw,19vh),11rem);line-height:.9}
 .vase .but{max-width:33em;margin:clamp(18px,3.4vh,34px) auto 0;font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.4;text-wrap:balance}
-@media(max-aspect-ratio:1/1){.s.court.apo,.s.court.est{height:86vh;height:86svh}}
+@media(max-aspect-ratio:1/1){.s.court.apo,.s.court.est{height:95vh;height:95svh}}
 .vase .but p{margin:0 0 .5em}
 @media(max-aspect-ratio:1/1){.s.apo .p:not(.d){font-size:min(1.6rem,5.5vw);max-width:none}}
 .fiche dd ul{list-style:disc;margin:0;padding-left:1.15em}.fiche dd li{padding:0 0 .25em}.fiche dd li:before{content:none}.fiche dd .v{color:#ffffffa6}
+.s .p.d,.s.apo .p.d,.s.est .p.d{max-width:none;font-size:clamp(1rem,1.5vw,1.45rem)}
