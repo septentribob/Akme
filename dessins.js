@@ -113,18 +113,13 @@ const tete=(f,x,y,[a,b,c,d],i,k)=>{f(x-1,y-1,20,17,(k>>2)%4==i?'#6ee07a':'#2a214
 const poste=n=>c=>pix(c,180,100,(f,W,H,k)=>{const m=Math.round(W/2);f(0,0,W,H,'#1d1547');f(0,0,W,154,'#05030f');f(3,3,W-6,146,['#43204f','#2f8fc9','#0f2f4a'][n]);jeu(n,f,3,25,W-6,105,k);f(3,130,W-6,19,'#120c28');AMIS.forEach((a,i)=>tete(f,m-46+i*24,132,a,i,k));f(W-7,151,2,1,'#6ee07a');
 f(m-7,154,14,6,'#2c2450');f(m-17,159,34,2,'#3d3368');f(0,161,W,19,'#8a4a2c');f(0,161,W,2,'#b5673c');f(m-31,165,50,12,'#1a1430');for(let y=0;y<3;y++)for(let x=0;x<11;x++)f(m-29+x*4.2,167+y*3,3,2,(x*3+y*5+k)%17==0?'#fff':['#ff3d81','#ffd34d','#6ee07a','#22c3e6'][Math.floor(x/3)%4]);f(m+25,166,8,11,'#1a1430');f(m+28,167,2,3,'#22c3e6');f(m-45,165,8,9,'#c8352b');f(m-37,167,2,5,'#c8352b');f(m-44,164,6,1,'#3a1a0a')});
 D.jeu0=poste(0);D.jeu1=poste(1);D.jeu2=poste(2);
-// quatre maisons, quatre ordinateurs, une seule partie
+// une seule partie, quatre amis en appel : le carré de celui qui parle s'allume
 D.salon=c=>pix(c,240,104,(f,W,H,k)=>{const m=Math.round(W/2),r=R(77),g=c.getContext('2d'),large=W>215,n=Math.floor(k/20)%3;f(0,0,W,H,'#17103a');for(let i=0;i<70;i++)f(r()*W,r()*200,1,1,(i+(k>>2))%9?'#8f86c9':'#fff');f(0,226,W,14,'#0d0823');
 const w=large?Math.min(W-40,190):W-8,h=78,x=Math.round(m-w/2),y=large?74:52;
-const M=large?[0,1,2,3].map(i=>[Math.round(m+(i-1.5)*Math.min(62,(W-6)/4)-24),180]):[[1,140],[W-49,140],[1,190],[W-49,190]];
+const M=large?[0,1,2,3].map(i=>[Math.round(m+(i-1.5)*Math.min(62,(W-6)/4)-24),180]):[[Math.round(m-w/4)-24,144],[Math.round(m+w/4)-24,144],[Math.round(m-w/4)-24,192],[Math.round(m+w/4)-24,192]];
 M.forEach(([a,b],i)=>{const cx=a+24,by=y+h+3;if(large||i<2)for(let q=by;q<b;q+=2)f(cx,q,2,1,(q-k*2+999)%8<4?AMIS[i][1]:'#3a2f6b');else for(let q=by;q<b;q+=2)f(i==2?m-2:m+1,q,1,1,(q-k*2+999)%8<4?AMIS[i][1]:'#3a2f6b')});
 g.globalAlpha=.16+.03*(k%2);f(x-4,y-5,w+8,h+10,'#22c3e6');g.globalAlpha=1;f(x-2,y-2,w+4,h+4,'#05030f');jeu(n,f,x,y,w,h,k);
-M.forEach(([a,b],i)=>{const[bg,p,ch,cq]=AMIS[i],t=['#8c2347','#2f7a8f','#a3552c','#4a4fa8'][i];
-for(let q=0;q<5;q++)f(a+10-q*2.5,b+q,28+q*5,1,t);f(a,b+5,48,2,t);f(a+1,b+7,46,41,'#0d0823');f(a+3,b+8,42,37,bg);f(a+3,b+41,42,4,'#2a1a2e');
-if(i==0){f(a+6,b+12,8,9,'#ffd34d');f(a+8,b+14,4,5,'#c8352b')}if(i==1){f(a+5,b+12,10,9,'#0f2f4a');f(a+9,b+12,1,9,'#cfe8ff');f(a+11,b+13,2,2,'#fff3c0')}if(i==2){f(a+5,b+19,11,1,'#d9a066');for(let q=0;q<5;q++)f(a+6+q*2,b+15,1,4,['#ff3d81','#22c3e6','#ffd34d','#6ee07a','#fff'][q])}if(i==3){f(a+8,b+16,5,4,'#c98a3a');f(a+7,b+11,3,5,'#6ee07a');f(a+11,b+12,3,4,'#3f9a5a')}
-// bureau, écran et joueur de profil
-g.globalAlpha=.22;f(a+19,b+14,12,19,'#8fe3ff');g.globalAlpha=1;f(a+25,b+33,19,2,'#d98a4a');f(a+41,b+35,2,7,'#a35a2c');f(a+27,b+35,2,7,'#a35a2c');f(a+32,b+14,12,15,'#05030f');jeu(n,f,a+33,b+15,10,13,k);f(a+33,b+15,10,5,['#8f3a4a','#7cc4e6','#1b6a7a'][n]);f(a+33,b+20,10,4,['#e0803a','#fff6e0','#f2a65a'][n]);f(a+33,b+24,10,4,['#6ea04a','#b8923f','#1e7f8f'][n]);f(a+37,b+29,2,3,'#05030f');f(a+34,b+32,8,1,'#05030f');
-const u=(k+i*2)%9==0?-1:0;f(a+7,b+23,2,16,'#14101f');f(a+7,b+37,12,2,'#14101f');f(a+12,b+39,2,4,'#14101f');f(a+9,b+25+u,9,12-u,p);f(a+16,b+28+u,10,3,p);f(a+26,b+(k+i)%4%2+29,3,2,'#e9b48c');f(a+13,b+36,11,3,'#22304f');f(a+22,b+37,3,6,'#22304f');f(a+10,b+15+u,9,10,'#e9b48c');f(a+9,b+13+u,9,4,ch);f(a+9,b+15+u,3,8,ch);f(a+17,b+19+u,1,2,'#22182e');f(a+13,b+12+u,2,6,cq);f(a+12,b+18+u,4,4,cq);f(a+15,b+22+u,4,1,cq)})});
+M.forEach(([a,b],i)=>tete((x,y,w,h,q)=>f(a+4+x*2,b+2+y*2,w*2,h*2,q),1,1,AMIS[i],i,k))});
 D.braises=c=>{const g=c.getContext('2d'),E=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()]);anime(c,t=>{if(c.width!=c.clientWidth||c.height!=c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}g.clearRect(0,0,c.width,c.height);for(const e of E){e[1]-=.0025+e[2]*.006;e[0]+=Math.sin(t/900+e[2]*9)*.0013;if(e[1]<0){e[1]=1;e[0]=Math.random()}g.globalAlpha=Math.min(1,e[1]*1.6);g.fillStyle=e[2]>.5?'#ffd27a':'#ff7a2e';const s=1.5+e[2]*3;g.fillRect(e[0]*c.width,e[1]*c.height,s,s)}})};
 // --- ciel de fin de page, et ciel lointain
 D.ciel=E=>{const r=R(88);E.innerHTML=Array.from({length:170},()=>`<circle cx="${(r()*1600).toFixed()}" cy="${(r()*400).toFixed()}" r="${(.7+r()*1.6).toFixed(1)}" fill="#fff" opacity="${(.2+r()*.6).toFixed(2)}"/>`).join('')};
