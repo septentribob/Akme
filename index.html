@@ -11,7 +11,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="s haut"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-d="sommet" role="img" aria-label="Akmè 2027, un grand sommet au lever du soleil"></svg></header>
+<header class="s haut"><img id="accueil" alt="Akmè 2027 : un athlète au flambeau et un sage au rouleau devant un temple grec, un escalier qui monte vers un sommet"><noscript><img src="accueil/462.webp" alt="Akmè 2027"></noscript></header>
+<script>
+/* image d'accueil : une version par proportion d'écran, on prend la plus proche */
+(function(){var R=[410,440,462,488,513,540,570,600,635,1200,1330,1450,1600,1700,1780,1900,2050,2250,2400,2550],i=document.getElementById('accueil'),l=0;
+function f(){var b=i.parentNode,w=b.clientWidth;if(w===l)return;l=w;var r=1000*w/b.clientHeight,m=R[0];R.forEach(function(x){if(Math.abs(Math.log(x/r))<Math.abs(Math.log(m/r)))m=x});i.src='accueil/'+m+'.webp'}
+f();addEventListener('resize',f)})();
+</script>
 <main>
 <a class="s apo " id="apocalypse" href="apocalypse.html"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" data-d="apocalypse" role="img" aria-label="Une machine de guerre colossale au-dessus d’une ville en ruine et de deux armées"></svg><canvas data-d="braises"></canvas><span class="t"><span class="h2" role="heading" aria-level="2">Apocalypse</span><span class="p">Toutes les armées, une seule table</span><span class="p d">Date à venir</span></span></a>
 <a class="s est " id="kauwackers" href="kauwackers.html"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" data-d="estaminet" role="img" aria-label="Le mur de bouteilles et le comptoir d’un estaminet flamand"></svg><span class="t"><span class="h2" role="heading" aria-level="2">De Kauwackers</span><span class="p">Plus de 230 bières à la carte</span><span class="p d">Date à venir</span></span></a>
