@@ -67,7 +67,7 @@ footer button{font-size:13px;padding:6px 10px}
 <footer><button id="copier" type="button">Copier une sauvegarde</button><button id="restaurer" type="button">Restaurer</button><span>Page de test · 1er janvier 2027</span></footer>
 </main>
 <script>
-const ARMEES=[["am","Astra Militarum","#4d7c0f"],["cu","Custodes","#a16207"],["sm","Space Marines","#1d4ed8"],["ne","Nécrons","#047857"],["tau","Tau","#c2410c"],["ci","Chevaliers impériaux","#b91c1c"],["el","Eldar","#7e22ce"]];
+const ARMEES=[["am","Astra Militarum","#4d7c0f"],["cu","Custodes","#a16207"],["sm","Space Marines","#1d4ed8"],["ne","Nécrons","#047857"],["tau","Tau","#c2410c"],["ci","Chevaliers impériaux","#b91c1c"],["el","Eldar","#7e22ce"],["ty","Tyranides","#a21caf"],["au","Autres","#475569"]];
 const ETATS=["À monter","À peindre","Terminées"], TEINTES=["var(--boite)","var(--peindre)","var(--fini)"], CLE="figurines-v1";
 const $=id=>document.getElementById(id);
 let figs=[], armee="tout";
@@ -96,10 +96,21 @@ choix.onchange=()=>{
 function visuel(f){
   const b=bouton('','Mettre une photo : '+f.nom,()=>{cible=f;choix.click()});b.className='visuel';
   const appareil=()=>{b.textContent='📷';b.style.borderColor=ARMEES.find(x=>x[0]===f.a)[2]};
-  if(f.photo||f.ex){const i=el('img');i.alt='';if(!f.photo){i.className='boite';i.onerror=appareil}i.src=f.photo||BOITES+IMAGES[f.a]+".jpg";b.append(i)}
+  if(f.photo||f.ex||f.img){const i=el('img');i.alt='';if(!f.photo){i.className='boite';i.onerror=appareil}i.src=f.photo||BOITES+(IMAGES[f.img]||IMAGES[f.a])+".jpg";b.append(i)}
   else appareil();
   return b;
 }
+// Relevé de la photo du 1er janvier 2027 (étagère du dessus), ajouté une seule fois sans toucher à la saisie.
+// [armée, nom, nombre, état, à vérifier, image officielle]
+const PHOTO=[["tau","Guerriers de feu roses",10,2,0,"tau"],["tau","Tourelle ou pion rose",1,2,1],
+["sm","Marines gris en armure ancienne",25,1,1],["sm","Officier gris à cimier et épée",1,1,0],["sm","Rhino gris",1,1,0,"sm"],["sm","Marines vert et violet",10,2,1],
+["ty","Genestealers",14,2,1],["ty","Patriarche ou Broodlord",1,2,1],
+["au","Cavaliers argentés à capes blanches",3,1,1],["au","Cavalier noir",1,1,1]];
+try{if(!localStorage.getItem(CLE+"-photo-20270101")){
+  figs=figs.filter(f=>!(f.ex&&PHOTO.some(x=>x[0]===f.a)));
+  for(const [a,nom,n,e,doute,img] of PHOTO)if(!figs.some(f=>f.a===a&&f.nom===nom))figs.push({a,e,n,nom,...(doute&&{doute:true}),...(img&&{img})});
+  localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-photo-20270101","1");
+}}catch(e){}
 const simple=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(figs));return true}catch(e){alert("Impossible d'enregistrer : la mémoire de la page est pleine ou bloquée.");return false}}
 function el(tag,texte,classe){const e=document.createElement(tag);if(texte)e.textContent=texte;if(classe)e.className=classe;return e}
@@ -110,6 +121,7 @@ function carte(f){
   if(armee==="tout"||$("q").value.trim())s.append(el("small",a[1]));
   s.append((f.n>1?f.n+" × ":"")+f.nom);
   if(f.ex)s.append(el("small","Exemple"));
+  if(f.doute)s.append(el("small","à vérifier"));
   c.append(visuel(f),s,actions);
   if(f.e>0)actions.append(bouton("◀","Revenir à l'étape précédente",()=>{f.e--;garder();dessiner()}));
   if(f.e<2){const b=bouton(f.e?"Peinte ✓":"Montée ✓","Passer à l'étape suivante",()=>{f.e++;garder();dessiner()});b.className="avance";actions.append(b)}
@@ -124,7 +136,7 @@ function dessiner(){
     const b=bouton(nom,nom,()=>choisir(id));
     b.style.setProperty("--t",t);b.setAttribute("role","tab");b.setAttribute("aria-selected",!q&&id===armee);return b}));
   const ici=figs.filter(f=>q?simple(f.nom).includes(q):armee==="tout"||f.a===armee);
-  const somme=e=>ici.filter(f=>f.e===e).reduce((s,f)=>s+f.n,0);
+  const somme=e=>ici.filter(f=>f.e===e&&!f.ex).reduce((s,f)=>s+f.n,0);
   $("titre").textContent=q?(ici.length?"Résultats":"Rien trouvé"):armee==="tout"?"Ce qui reste à faire":ARMEES.find(x=>x[0]===armee)[1];
   $("tuiles").replaceChildren(...[0,1].map(e=>{
     const b=bouton("",ETATS[e],()=>$("bloc"+e).scrollIntoView({behavior:"smooth"}));
