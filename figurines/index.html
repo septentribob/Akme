@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff8ee">
 <meta name="robots" content="noindex">
-<title>Figurines</title>
+<title>Ma pile grise</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -17,6 +17,7 @@ main,header>div{max-width:640px;margin:0 auto}
 header{padding:12px 12px 0}
 input,select,textarea,button{font:inherit;color:var(--texte);background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:10px 12px}
 button{cursor:pointer}
+#nom{margin:0 0 8px;font-size:28px;font-weight:800}
 #q{width:100%}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 nav button{flex:1 1 auto;border-radius:99px;padding:7px 11px;font-size:14px;font-weight:600;border:2px solid var(--t)}
@@ -51,7 +52,7 @@ footer button{font-size:13px;padding:6px 10px}
 </style>
 </head>
 <body>
-<header><div><input id="q" type="search" placeholder="Chercher une figurine" aria-label="Chercher une figurine"><nav id="onglets" role="tablist"></nav></div></header>
+<header><div><p id="nom">Ma pile grise</p><input id="q" type="search" placeholder="Chercher une figurine" aria-label="Chercher une figurine"><nav id="onglets" role="tablist"></nav></div></header>
 <main>
 <h1 id="titre"></h1>
 <div id="tuiles"></div>
