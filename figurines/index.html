@@ -30,10 +30,14 @@ form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:18px}
 textarea{grid-column:1/-1;resize:vertical}
 form button{background:var(--c);color:#101216;font-weight:700;border:0}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);margin:18px 0 6px}
-.carte{display:flex;align-items:center;gap:8px;background:var(--carte);border-left:4px solid var(--c);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:8px}
-.carte span{flex:1;min-width:0;overflow-wrap:anywhere}
+.carte{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;align-items:center;background:var(--carte);border-left:4px solid var(--c);border-radius:12px;padding:10px;margin-bottom:8px}
+.carte span{min-width:0;overflow-wrap:anywhere;align-self:end}
 .carte small{display:block;color:var(--doux)}
-.carte button{padding:8px 12px;background:transparent}
+.visuel{grid-row:span 2;width:76px;height:76px;padding:0;overflow:hidden;background:#14161b;font-size:24px}
+.visuel img{display:block;width:100%;height:100%;object-fit:cover}
+.visuel img.boite{object-fit:contain;background:#fff}
+.actions{display:flex;gap:6px;justify-content:flex-end}
+.actions button{padding:6px 12px;background:transparent}
 footer{margin-top:32px;color:var(--doux);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 footer button{font-size:13px;padding:6px 10px}
 </style>
@@ -67,18 +71,41 @@ try{if(!localStorage.getItem(CLE+"-exemples")){
   for(const [a,nom,e] of EXEMPLES)if(!figs.some(f=>f.a===a))figs.push({a,e,n:1,nom,ex:true});
   localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-exemples","1");
 }}catch(e){}
+// Images officielles affichées depuis warhammer.com (aucune copie ici).
+const BOITES="https://www.warhammer.com/app/resources/catalog/product/920x950/";
+const IMAGES={am:"99120105135_AstraMilitarumDeathKorpsKriegInfantrySquad1",cu:"99123043011_CustodesAquilonTerminatorSodality1",sm:"99120101517_SpaceMarinesRhino01",ne:"99120110052_NecronWarriorsLead",tau:"99120113039_TauFirewarriorTeam01",ci:"99120108105_IKKnightQuestorisLEADGallant",el:"99120104033_DireAvengers01"};
+const choix=el('input');choix.type='file';choix.accept='image/*';
+let cible=null;
+choix.onchange=()=>{
+  const fichier=choix.files[0], f=cible;choix.value='';if(!fichier||!f)return;
+  const url=URL.createObjectURL(fichier), img=new Image();
+  img.onload=()=>{const c=el('canvas');c.width=c.height=240;const m=Math.min(img.width,img.height);
+    c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);URL.revokeObjectURL(url);
+    const avant=f.photo;f.photo=c.toDataURL('image/jpeg',.8);
+    if(!garder()){if(avant)f.photo=avant;else delete f.photo}dessiner()};
+  img.onerror=()=>{URL.revokeObjectURL(url);alert("Photo illisible.")};
+  img.src=url;
+};
+function visuel(f){
+  const b=bouton('','Mettre une photo : '+f.nom,()=>{cible=f;choix.click()});b.className='visuel';
+  const appareil=()=>{b.textContent='📷';b.style.borderColor=ARMEES.find(x=>x[0]===f.a)[2]};
+  if(f.photo||f.ex){const i=el('img');i.alt='';if(!f.photo){i.className='boite';i.onerror=appareil}i.src=f.photo||BOITES+IMAGES[f.a]+".jpg";b.append(i)}
+  else appareil();
+  return b;
+}
 const simple=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-function garder(){try{localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-onglet",armee)}catch(e){alert("Ce navigateur refuse d'enregistrer.")}}
+function garder(){try{localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-onglet",armee);return true}catch(e){alert("Impossible d'enregistrer : la mémoire de la page est pleine ou bloquée.");return false}}
 function el(tag,texte,classe){const e=document.createElement(tag);if(texte)e.textContent=texte;if(classe)e.className=classe;return e}
 function bouton(texte,titre,action){const b=el("button",texte);b.type="button";b.title=titre;b.setAttribute("aria-label",titre);b.onclick=action;return b}
 function carte(f,recherche){
   const c=el("div","","carte"), s=el("span",(f.n>1?f.n+" × ":"")+f.nom), a=ARMEES.find(x=>x[0]===f.a);
   if(recherche){c.style.borderLeftColor=a[2];s.append(el("small",a[1]+" · "+ETATS[f.e]+(f.ex?" · Exemple":"")))}
   if(f.ex&&!recherche)s.append(el("small","Exemple"));
-  c.append(s);
-  if(f.e>0)c.append(bouton("◀","Revenir à l'étape précédente",()=>{f.e--;garder();dessiner()}));
-  if(f.e<2)c.append(bouton(f.e?"Peinte ✓":"Montée ✓","Passer à l'étape suivante",()=>{f.e++;garder();dessiner()}));
-  c.append(bouton("✕","Supprimer",()=>{if(confirm("Supprimer « "+f.nom+" » ?")){figs.splice(figs.indexOf(f),1);garder();dessiner()}}));
+  const actions=el("div","","actions");
+  c.append(visuel(f),s,actions);
+  if(f.e>0)actions.append(bouton("◀","Revenir à l'étape précédente",()=>{f.e--;garder();dessiner()}));
+  if(f.e<2)actions.append(bouton(f.e?"Peinte ✓":"Montée ✓","Passer à l'étape suivante",()=>{f.e++;garder();dessiner()}));
+  actions.append(bouton("✕","Supprimer",()=>{if(confirm("Supprimer « "+f.nom+" » ?")){figs.splice(figs.indexOf(f),1);garder();dessiner()}}));
   return c;
 }
 function dessiner(){
@@ -114,7 +141,7 @@ $("ajout").onsubmit=ev=>{
 $("q").oninput=dessiner;
 $("copier").onclick=async()=>{const t=JSON.stringify(figs);try{await navigator.clipboard.writeText(t);alert("Sauvegarde copiée : colle-la dans une note.")}catch(e){prompt("Copie ce texte :",t)}};
 $("restaurer").onclick=()=>{const t=prompt("Colle ta sauvegarde (elle remplace la liste actuelle) :");if(!t)return;
-  try{const d=JSON.parse(t);if(!Array.isArray(d)||!d.every(f=>f&&typeof f.nom==="string"&&f.n>0&&[0,1,2].includes(f.e)&&ARMEES.some(a=>a[0]===f.a)))throw 0;figs=d;garder();dessiner()}catch(e){alert("Sauvegarde illisible, rien n'a changé.")}};
+  try{const d=JSON.parse(t);if(!Array.isArray(d)||!d.every(f=>f&&typeof f.nom==="string"&&f.n>0&&[0,1,2].includes(f.e)&&ARMEES.some(a=>a[0]===f.a)&&(!f.photo||String(f.photo).startsWith("data:image/"))))throw 0;figs=d;garder();dessiner()}catch(e){alert("Sauvegarde illisible, rien n'a changé.")}};
 dessiner();
 </script>
 </body>
