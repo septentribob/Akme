@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14161b">
+<meta name="robots" content="noindex">
+<title>Figurines</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<style>
+:root{--fond:#14161b;--carte:#1f232b;--texte:#eef0f3;--doux:#9aa3b2;--c:#c9a227}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.4 system-ui,sans-serif}
+main,header>div{max-width:640px;margin:0 auto}
+header{position:sticky;top:0;background:var(--fond);padding:12px 12px 8px;z-index:1;border-bottom:1px solid #2b303a}
+input,select,textarea,button{font:inherit;color:var(--texte);background:var(--carte);border:1px solid #353b47;border-radius:12px;padding:10px 12px}
+button{cursor:pointer}
+#q{width:100%}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+nav button{flex:1 1 auto;border-radius:99px;padding:8px 12px;font-size:14px;border-color:var(--t)}
+nav button[aria-selected=true]{background:var(--t);color:#101216;font-weight:700}
+main{padding:14px 12px 48px}
+h1{font-size:22px;margin:0 0 8px;color:var(--c)}
+.barre{height:10px;border-radius:9px;background:#2b303a;overflow:hidden}
+.barre i{display:block;height:100%;background:var(--c)}
+.bilan{color:var(--doux);font-size:14px;margin:6px 0 14px}
+form{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:18px}
+textarea{grid-column:1/-1;resize:vertical}
+form button{background:var(--c);color:#101216;font-weight:700;border:0}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux);margin:18px 0 6px}
+.carte{display:flex;align-items:center;gap:8px;background:var(--carte);border-left:4px solid var(--c);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:8px}
+.carte span{flex:1;min-width:0;overflow-wrap:anywhere}
+.carte small{display:block;color:var(--doux)}
+.carte button{padding:8px 12px;background:transparent}
+.exemple{opacity:.55;border-left-style:dashed}
+footer{margin-top:32px;color:var(--doux);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+footer button{font-size:13px;padding:6px 10px}
+</style>
+</head>
+<body>
+<header><div><input id="q" type="search" placeholder="Chercher une figurine" aria-label="Chercher une figurine"><nav id="onglets" role="tablist"></nav></div></header>
+<main>
+<h1 id="titre"></h1>
+<div id="haut">
+<div class="barre"><i id="jauge"></i></div>
+<p class="bilan" id="bilan"></p>
+<form id="ajout">
+<textarea id="noms" rows="2" placeholder="10 Nom de l'unité (une par ligne)" aria-label="Figurines à ajouter"></textarea>
+<select id="etat" aria-label="État"><option value="0">À monter</option><option value="1">À peindre</option><option value="2">Terminée</option></select>
+<button>Ajouter</button>
+</form>
+</div>
+<div id="liste"></div>
+<footer><button id="copier" type="button">Copier une sauvegarde</button><button id="restaurer" type="button">Restaurer</button><span>Page de test · 1er janvier 2027</span></footer>
+</main>
+<script>
+const ARMEES=[["am","Astra Militarum","#8fa35a"],["cu","Custodes","#d8ad3c"],["sm","Space Marines","#5b8fd6"],["ne","Nécrons","#4fd08a"],["tau","Tau","#e0894a"],["ci","Chevaliers impériaux","#d1605a"],["el","Eldar","#b487e0"]];
+const ETATS=["À monter","À peindre","Terminées"], CLE="figurines-v1";
+const $=id=>document.getElementById(id);
+let figs=[], armee="am";
+try{figs=JSON.parse(localStorage.getItem(CLE))||[]}catch(e){}
+try{const a=localStorage.getItem(CLE+"-onglet");if(ARMEES.some(x=>x[0]===a))armee=a}catch(e){}
+const simple=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function garder(){try{localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-onglet",armee)}catch(e){alert("Ce navigateur refuse d'enregistrer.")}}
+function el(tag,texte,classe){const e=document.createElement(tag);if(texte)e.textContent=texte;if(classe)e.className=classe;return e}
+function bouton(texte,titre,action){const b=el("button",texte);b.type="button";b.title=titre;b.setAttribute("aria-label",titre);b.onclick=action;return b}
+function carte(f,recherche){
+  const c=el("div","","carte"), s=el("span",(f.n>1?f.n+" × ":"")+f.nom), a=ARMEES.find(x=>x[0]===f.a);
+  if(recherche){c.style.borderLeftColor=a[2];s.append(el("small",a[1]+" · "+ETATS[f.e]))}
+  c.append(s);
+  if(f.e>0)c.append(bouton("◀","Revenir à l'étape précédente",()=>{f.e--;garder();dessiner()}));
+  if(f.e<2)c.append(bouton(f.e?"Peinte ✓":"Montée ✓","Passer à l'étape suivante",()=>{f.e++;garder();dessiner()}));
+  c.append(bouton("✕","Supprimer",()=>{if(confirm("Supprimer « "+f.nom+" » ?")){figs.splice(figs.indexOf(f),1);garder();dessiner()}}));
+  return c;
+}
+function dessiner(){
+  const a=ARMEES.find(x=>x[0]===armee), q=simple($("q").value.trim());
+  document.documentElement.style.setProperty("--c",a[2]);
+  $("onglets").replaceChildren(...ARMEES.map(([id,nom,t])=>{
+    const reste=figs.filter(f=>f.a===id&&f.e<2).reduce((s,f)=>s+f.n,0);
+    const b=bouton(nom+(reste?" · "+reste:""),nom,()=>{armee=id;$("q").value="";garder();dessiner()});
+    b.style.setProperty("--t",t);b.setAttribute("role","tab");b.setAttribute("aria-selected",!q&&id===armee);return b}));
+  const liste=$("liste");liste.replaceChildren();
+  $("haut").hidden=!!q;
+  if(q){
+    const r=figs.filter(f=>simple(f.nom).includes(q));
+    $("titre").textContent=r.length?"Résultats":"Rien trouvé";
+    liste.append(...r.map(f=>carte(f,true)));return;
+  }
+  $("titre").textContent=a[1];
+  const ici=figs.filter(f=>f.a===armee), total=ici.reduce((s,f)=>s+f.n,0);
+  const n=[0,1,2].map(e=>ici.filter(f=>f.e===e).reduce((s,f)=>s+f.n,0));
+  const pc=total?Math.round(100*n[2]/total):0;
+  $("jauge").style.width=pc+"%";
+  $("bilan").textContent=total?pc+" % terminé · "+n[0]+" à monter · "+n[1]+" à peindre · "+n[2]+" terminée"+(n[2]>1?"s":""):"Aucune figurine pour l'instant.";
+  ETATS.forEach((titre,e)=>{const g=ici.filter(f=>f.e===e);if(g.length)liste.append(el("h2",titre),...g.map(f=>carte(f)))});
+  if(!total){const c=el("div","","carte exemple"), s=el("span","Exemple : 5 × Nom de l'unité");s.append(el("small","Fictif, disparaît à ton premier ajout"));c.append(s);liste.append(c)}
+}
+$("ajout").onsubmit=ev=>{
+  ev.preventDefault();
+  for(const ligne of $("noms").value.split("\n")){
+    const m=ligne.trim().match(/^(?:(\d{1,3})\s*[x×]?\s+)?(.+)$/i);
+    if(m)figs.push({a:armee,e:+$("etat").value,n:Math.max(1,+m[1]||1),nom:m[2]});
+  }
+  $("noms").value="";garder();dessiner();
+};
+$("q").oninput=dessiner;
+$("copier").onclick=async()=>{const t=JSON.stringify(figs);try{await navigator.clipboard.writeText(t);alert("Sauvegarde copiée : colle-la dans une note.")}catch(e){prompt("Copie ce texte :",t)}};
+$("restaurer").onclick=()=>{const t=prompt("Colle ta sauvegarde (elle remplace la liste actuelle) :");if(!t)return;
+  try{const d=JSON.parse(t);if(!Array.isArray(d)||!d.every(f=>f&&typeof f.nom==="string"&&f.n>0&&[0,1,2].includes(f.e)&&ARMEES.some(a=>a[0]===f.a)))throw 0;figs=d;garder();dessiner()}catch(e){alert("Sauvegarde illisible, rien n'a changé.")}};
+dessiner();
+</script>
+</body>
+</html>
