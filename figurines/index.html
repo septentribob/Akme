@@ -72,11 +72,10 @@ const ETATS=["À monter","À peindre","Terminées"], TEINTES=["var(--boite)","va
 const $=id=>document.getElementById(id);
 let figs=[], armee="tout";
 try{figs=JSON.parse(localStorage.getItem(CLE))||[]}catch(e){}
-// Un exemple par onglet, posé une seule fois et seulement dans un onglet vide.
-const EXEMPLES=[["am","Death Korps of Krieg",1],["cu","Terminators Aquilon",1],["sm","Rhino",1],["ne","Guerriers nécrons",1],["tau","Guerriers de feu",0],["ci","Chevalier Gallant",1],["el","Guerriers Aspects",1]];
-try{if(!localStorage.getItem(CLE+"-exemples")){
-  for(const [a,nom,e] of EXEMPLES)if(!figs.some(f=>f.a===a))figs.push({a,e,n:1,nom,ex:true});
-  localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-exemples","1");
+// Remise à vide demandée le 1er janvier 2027, une seule fois ; l'ancienne liste reste de côté dans le navigateur.
+try{if(!localStorage.getItem(CLE+"-vide-20270101")){
+  if(figs.length)localStorage.setItem(CLE+"-avant-vidage",JSON.stringify(figs));
+  figs=[];localStorage.setItem(CLE,"[]");localStorage.setItem(CLE+"-vide-20270101","1");
 }}catch(e){}
 // Images officielles affichées depuis warhammer.com (aucune copie ici).
 const BOITES="https://www.warhammer.com/app/resources/catalog/product/920x950/";
@@ -100,17 +99,6 @@ function visuel(f){
   else appareil();
   return b;
 }
-// Relevé de la photo du 1er janvier 2027 (étagère du dessus), ajouté une seule fois sans toucher à la saisie.
-// [armée, nom, nombre, état, à vérifier, image officielle]
-const PHOTO=[["tau","Guerriers de feu roses",10,2,0,"tau"],["tau","Tourelle ou pion rose",1,2,1],
-["sm","Marines gris en armure ancienne",25,1,1],["sm","Officier gris à cimier et épée",1,1,0],["sm","Rhino gris",1,1,0,"sm"],["sm","Marines vert et violet",10,2,1],
-["ty","Genestealers",14,2,1],["ty","Patriarche ou Broodlord",1,2,1],
-["au","Cavaliers argentés à capes blanches",3,1,1],["au","Cavalier noir",1,1,1]];
-try{if(!localStorage.getItem(CLE+"-photo-20270101")){
-  figs=figs.filter(f=>!(f.ex&&PHOTO.some(x=>x[0]===f.a)));
-  for(const [a,nom,n,e,doute,img] of PHOTO)if(!figs.some(f=>f.a===a&&f.nom===nom))figs.push({a,e,n,nom,...(doute&&{doute:true}),...(img&&{img})});
-  localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-photo-20270101","1");
-}}catch(e){}
 const simple=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(figs));return true}catch(e){alert("Impossible d'enregistrer : la mémoire de la page est pleine ou bloquée.");return false}}
 function el(tag,texte,classe){const e=document.createElement(tag);if(texte)e.textContent=texte;if(classe)e.className=classe;return e}
