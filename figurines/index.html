@@ -120,7 +120,11 @@ function choisir(id){armee=id;$("q").value="";if(id!=="tout")$("armee").value=id
 let finiesOuvertes=false;
 function dessiner(){
   const q=simple($("q").value.trim());
-  $("onglets").replaceChildren(...[["tout","Tout","#1d2233"],...ARMEES].map(([id,nom,t])=>{
+  // Un onglet n'existe que pour une faction qui a au moins une unité.
+  const presentes=ARMEES.filter(x=>figs.some(f=>f.a===x[0]));
+  if(armee!=="tout"&&!presentes.some(x=>x[0]===armee))armee="tout";
+  $("onglets").hidden=!presentes.length;
+  $("onglets").replaceChildren(...[["tout","Tout","#1d2233"],...presentes].map(([id,nom,t])=>{
     const b=bouton(nom,nom,()=>choisir(id));
     b.style.setProperty("--t",t);b.setAttribute("role","tab");b.setAttribute("aria-selected",!q&&id===armee);return b}));
   const ici=figs.filter(f=>q?simple(f.nom).includes(q):armee==="tout"||f.a===armee);
