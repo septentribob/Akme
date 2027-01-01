@@ -60,14 +60,14 @@ footer button{font-size:13px;padding:6px 10px}
 <form id="ajout">
 <textarea id="noms" rows="2" placeholder="10 Nom de l'unité (une par ligne)" aria-label="Figurines à ajouter"></textarea>
 <select id="armee" aria-label="Armée"></select>
-<select id="etat" aria-label="État"><option value="0">À monter</option><option value="1">Montée, à peindre</option><option value="2">Terminée</option></select>
+<select id="etat" aria-label="État"><option value="0">À monter</option><option value="1">À peindre</option><option value="2">Terminée</option></select>
 <button>Ajouter</button>
 </form></details>
 <footer><button id="copier" type="button">Copier une sauvegarde</button><button id="restaurer" type="button">Restaurer</button><span>Page de test · 1er janvier 2027</span></footer>
 </main>
 <script>
 const ARMEES=[["am","Astra Militarum","#4d7c0f"],["cu","Custodes","#a16207"],["sm","Space Marines","#1d4ed8"],["ne","Nécrons","#047857"],["tau","Tau","#c2410c"],["ci","Chevaliers impériaux","#b91c1c"],["el","Eldar","#7e22ce"]];
-const ETATS=["À monter","Montées, à peindre","Terminées"], TEINTES=["var(--boite)","var(--peindre)","var(--fini)"], CLE="figurines-v1";
+const ETATS=["À monter","À peindre","Terminées"], TEINTES=["var(--boite)","var(--peindre)","var(--fini)"], CLE="figurines-v1";
 const $=id=>document.getElementById(id);
 let figs=[], armee="tout";
 try{figs=JSON.parse(localStorage.getItem(CLE))||[]}catch(e){}
