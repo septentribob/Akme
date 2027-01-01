@@ -34,7 +34,6 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--doux
 .carte span{flex:1;min-width:0;overflow-wrap:anywhere}
 .carte small{display:block;color:var(--doux)}
 .carte button{padding:8px 12px;background:transparent}
-.exemple{opacity:.55;border-left-style:dashed}
 footer{margin-top:32px;color:var(--doux);font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 footer button{font-size:13px;padding:6px 10px}
 </style>
@@ -62,13 +61,20 @@ const $=id=>document.getElementById(id);
 let figs=[], armee="am";
 try{figs=JSON.parse(localStorage.getItem(CLE))||[]}catch(e){}
 try{const a=localStorage.getItem(CLE+"-onglet");if(ARMEES.some(x=>x[0]===a))armee=a}catch(e){}
+// Un exemple par onglet, posé une seule fois et seulement dans un onglet vide.
+const EXEMPLES=[["am","Death Korps of Krieg",1],["cu","Terminators Aquilon",1],["sm","Rhino",1],["ne","Guerriers nécrons",1],["tau","Guerriers de feu",0],["ci","Chevalier Gallant",1],["el","Guerriers Aspects",1]];
+try{if(!localStorage.getItem(CLE+"-exemples")){
+  for(const [a,nom,e] of EXEMPLES)if(!figs.some(f=>f.a===a))figs.push({a,e,n:1,nom,ex:true});
+  localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-exemples","1");
+}}catch(e){}
 const simple=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(figs));localStorage.setItem(CLE+"-onglet",armee)}catch(e){alert("Ce navigateur refuse d'enregistrer.")}}
 function el(tag,texte,classe){const e=document.createElement(tag);if(texte)e.textContent=texte;if(classe)e.className=classe;return e}
 function bouton(texte,titre,action){const b=el("button",texte);b.type="button";b.title=titre;b.setAttribute("aria-label",titre);b.onclick=action;return b}
 function carte(f,recherche){
   const c=el("div","","carte"), s=el("span",(f.n>1?f.n+" × ":"")+f.nom), a=ARMEES.find(x=>x[0]===f.a);
-  if(recherche){c.style.borderLeftColor=a[2];s.append(el("small",a[1]+" · "+ETATS[f.e]))}
+  if(recherche){c.style.borderLeftColor=a[2];s.append(el("small",a[1]+" · "+ETATS[f.e]+(f.ex?" · Exemple":"")))}
+  if(f.ex&&!recherche)s.append(el("small","Exemple"));
   c.append(s);
   if(f.e>0)c.append(bouton("◀","Revenir à l'étape précédente",()=>{f.e--;garder();dessiner()}));
   if(f.e<2)c.append(bouton(f.e?"Peinte ✓":"Montée ✓","Passer à l'étape suivante",()=>{f.e++;garder();dessiner()}));
@@ -96,7 +102,6 @@ function dessiner(){
   $("jauge").style.width=pc+"%";
   $("bilan").textContent=total?pc+" % terminé · "+n[0]+" à monter · "+n[1]+" à peindre · "+n[2]+" terminée"+(n[2]>1?"s":""):"Aucune figurine pour l'instant.";
   ETATS.forEach((titre,e)=>{const g=ici.filter(f=>f.e===e);if(g.length)liste.append(el("h2",titre),...g.map(f=>carte(f)))});
-  if(!total){const c=el("div","","carte exemple"), s=el("span","Exemple : 5 × Nom de l'unité");s.append(el("small","Fictif, disparaît à ton premier ajout"));c.append(s);liste.append(c)}
 }
 $("ajout").onsubmit=ev=>{
   ev.preventDefault();
