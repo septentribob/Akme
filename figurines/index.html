@@ -24,6 +24,9 @@ nav button{flex:1 0 auto;white-space:nowrap;border-radius:99px;padding:7px 11px;
 nav button[aria-selected=true]{background:var(--t);color:#fff}
 main{padding:12px 12px 40px}
 h1{font-size:20px;margin:0 0 8px}
+#estim{display:flex;flex-wrap:wrap;gap:4px 12px;margin:12px 0 0;font-size:14px}
+#estim[hidden]{display:none}
+#estim b{flex-basis:100%}
 #tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #tuiles button{display:flex;flex-direction:column;border:0;color:#fff;text-align:left;border-radius:18px;padding:12px 14px;font-weight:700;line-height:1.2}
 #tuiles b{display:block;font-size:46px;line-height:1.05}
@@ -57,6 +60,7 @@ footer button{font-size:13px;padding:6px 10px}
 <main>
 <h1 id="titre"></h1>
 <div id="tuiles"></div>
+<p id="estim" hidden></p>
 <div id="liste"></div>
 <details id="plus"><summary>+ Ajouter une unité</summary>
 <form id="ajout">
@@ -462,8 +466,6 @@ function carte(f){
   c.style.setProperty("--t",a[2]);c.style.setProperty("--b",TEINTES[Math.min(f.e+1,2)]);
   if(armee==="tout"||$("q").value.trim())s.append(el("small",a[1]));
   s.append((f.n>1?f.n+" × ":"")+f.nom);
-  const pts=POINTS[f.a+"|"+f.n+"|"+f.nom];
-  if(pts)s.append(el("small",pts));
   if(f.ex)s.append(el("small","Exemple"));
   if(f.doute)s.append(el("small","à vérifier"));
   c.append(visuel(f),s,actions);
@@ -474,6 +476,21 @@ function carte(f){
 }
 function choisir(id){armee=id;$("q").value="";if(id!=="tout")$("armee").value=id;dessiner()}
 let finiesOuvertes=false;
+// Estimation par faction (les points changent souvent : rien d'affiché par unité).
+// Unités incomplètes ou sans points connus non comptées ; une fourchette compte pour son milieu.
+function estimation(a){
+  const total=figs.filter(f=>f.a===a&&!f.ex).reduce((s,f)=>{
+    const t=POINTS[f.a+"|"+f.n+"|"+f.nom]||"";
+    if(!/pts/.test(t))return s;
+    const v=t.split("pts")[0].match(/\d+/g).map(Number);
+    return s+v.reduce((x,y)=>x+y,0)/v.length},0);
+  return total?"≈ "+(Math.round(total/50)*50||50).toLocaleString("fr-FR")+" pts":"";
+}
+function estimer(q,presentes){
+  const liste=q?[]:presentes.filter(x=>armee==="tout"||x[0]===armee).map(x=>[x[1],estimation(x[0])]).filter(x=>x[1]);
+  $("estim").hidden=!liste.length;
+  $("estim").replaceChildren(el("b","Estimation (toute la collection)"),...liste.map(([nom,v])=>el("span",armee==="tout"?nom+" "+v:v)));
+}
 function dessiner(){
   const q=simple($("q").value.trim());
   // Un onglet n'existe que pour une faction qui a au moins une unité.
@@ -483,6 +500,7 @@ function dessiner(){
   $("onglets").replaceChildren(...[["tout","Tout","#1d2233"],...presentes].map(([id,nom,t])=>{
     const b=bouton(nom,nom,()=>choisir(id));
     b.style.setProperty("--t",t);b.setAttribute("role","tab");b.setAttribute("aria-selected",!q&&id===armee);return b}));
+  estimer(q,presentes);
   const ici=figs.filter(f=>q?simple(f.nom).includes(q):armee==="tout"||f.a===armee);
   const somme=e=>ici.filter(f=>f.e===e&&!f.ex).reduce((s,f)=>s+f.n,0);
   $("titre").textContent=q?(ici.length?"Résultats":"Rien trouvé"):armee==="tout"?"Ce qui reste à faire":ARMEES.find(x=>x[0]===armee)[1];
